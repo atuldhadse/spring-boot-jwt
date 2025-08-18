@@ -18,7 +18,7 @@ public class AuthenticationController {
 	@Autowired
 	private AuthenticationService authService;
 
-	@PostMapping("/v1/signUp")
+	@PostMapping("/v1/signup")
 	public ResponseEntity<?> signUp(@RequestBody RegisterUserDto user) {
 		return ResponseEntity.ok(authService.signup(user));
 	}

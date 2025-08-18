@@ -1,11 +1,7 @@
 package com.think.ecom.serviceImpl;
 
-import java.util.Optional;
-
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -52,8 +48,10 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 		authenticationManager
 				.authenticate(new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword()));
 		User usr = userRepository.findByUsername(user.getUsername()).orElseThrow();
-		return LoginResponseDto.builder().username(usr.getUsername())
+		return LoginResponseDto.builder()
+				.username(usr.getUsername())
 				.jwtToken(jwtUtils.generateTokenFromUsername(usr))
 				.build();
 	}
+	
 }
