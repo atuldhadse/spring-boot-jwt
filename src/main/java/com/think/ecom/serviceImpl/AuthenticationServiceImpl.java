@@ -51,6 +51,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 		return LoginResponseDto.builder()
 				.username(usr.getUsername())
 				.jwtToken(jwtUtils.generateTokenFromUsername(usr))
+				.expiresIn(jwtUtils.getExpirationTime())
 				.build();
 	}
 	

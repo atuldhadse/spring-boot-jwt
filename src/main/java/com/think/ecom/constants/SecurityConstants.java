@@ -11,7 +11,8 @@ public class SecurityConstants {
 		"/swagger-ui/**", 
 		"/v3/api-docs/**", 
 		"/swagger-resources/**",
-		"/swagger-ui.html"
+		"/swagger-ui.html",
+		"/check-health"
 	};
 
 }

@@ -9,8 +9,10 @@ import lombok.Setter;
 @Builder
 public class LoginResponseDto {
 
-	public String username;
+	private String username;
 
-	public String jwtToken;
+	private String jwtToken;
+
+	private Long expiresIn;
 
 }

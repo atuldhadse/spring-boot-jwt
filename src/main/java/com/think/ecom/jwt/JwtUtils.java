@@ -73,4 +73,8 @@ public class JwtUtils {
 		return false;
 	}
 	
+	public long getExpirationTime() {
+		return jwtExpirationMs;
+	}
+	
 }
